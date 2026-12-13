@@ -56,7 +56,8 @@ class ImportActivity : Activity() {
         val out = ArrayList<RideEntity>()
         for (i in 0 until arr.length()) {
             val o = arr.getJSONObject(i)
-            val id = o.optString("id").ifBlank { continue }
+            val id = o.optString("id")
+            if (id.isBlank()) continue
             val avgKmh = o.optDouble("avgKmh", 0.0).let { if (it.isNaN()) 0.0 else it }
             fun optInt(k: String): Int? = if (o.has(k) && !o.isNull(k)) o.optInt(k).takeIf { it > 0 } else null
             out.add(
